@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Sangamesh Lingshetty · portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The personal site of Sangamesh Lingshetty, Full Stack AI Engineer. It's a calm, moonlit, dark product site built with Next.js (App Router), TypeScript, Tailwind CSS v4 and pnpm, and deployed on Vercel.
 
-## Available Scripts
+- The design source is `reference/design-reference.html`.
+- The build spec is [PORTFOLIO_BUILD_PROMPT.md](PORTFOLIO_BUILD_PROMPT.md).
+- The design system and every deliberate deviation from the reference are in [DESIGN_NOTES.md](DESIGN_NOTES.md).
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+Use **PowerShell** (or any shell where `node` is on PATH for child processes).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+pnpm install
+pnpm dev                # http://localhost:3000, with hot reload
+pnpm build && pnpm start  # production build on http://localhost:3000
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Checks
 
-### `npm test`
+| Command | What it does |
+|---|---|
+| `pnpm lint` | ESLint (Next core-web-vitals and TypeScript rules) |
+| `pnpm typecheck` | TypeScript in strict mode |
+| `pnpm build` | Production build; every route is statically generated |
+| `pnpm check:no-js` | Starts the built site and checks, with no JavaScript, that every route's key facts and headings are in the raw HTML |
+| `pnpm test:install` | One-time step that downloads Playwright's Chromium |
+| `pnpm test` | Playwright smoke, interaction, time-zone and reduced-motion tests (run `pnpm build` first) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Edit the content
 
-### `npm run build`
+All copy lives in `content/`, as typed data. You can edit text without touching components.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| File | Holds |
+|---|---|
+| `content/profile.ts` | Name, positioning title, links, email, working hours, education, site URL. This is the single source of truth. |
+| `content/hero.ts` | Badge, headline, rotating phrases, lead, proof stats, "What I build" diagram |
+| `content/audiences.ts` | The four "Who's visiting?" tabs |
+| `content/projects/*.ts` | NextOffer, DeepLock, AI Shortlist Recovery, plus client and side work |
+| `content/experience.ts` | AqueraLabs (the official title stays "Backend Software Engineer") |
+| `content/how-i-work.ts`, `process.ts`, `timezones.ts`, `contact.ts`, `stack.ts` | The rest of the home page |
+| `content/commands.ts` | ⌘K palette entries |
+| `content/site.ts` | Nav, footer, SEO titles, and the summary used by `/llms.txt` and `/resume.md` |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Unknown facts:** these are written as `todo("…")` and render nothing until you replace them. Search the repo for `TODO(sangamesh)` to find every open item.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Adding a project block:** add a block object to that project's `blocks` array. The page template never changes.
 
-### `npm run eject`
+## Routes
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+/                              home
+/work/nextoffer                project page
+/work/deeplock                 project page
+/work/ai-shortlist-recovery    project page (in progress)
+/resume.md  /llms.txt          built from content/ for recruiters and LLMs
+/sitemap.xml  /robots.txt      robots.txt allows every crawler, AI crawlers included
+/opengraph-image               moonlit social card, one per route
+/resume.pdf                    add public/resume.pdf and the "Download resume" button appears
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Hidden extras
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **⌘K / Ctrl+K:** quick actions. The palette can jump to any section or project, copy the email address, copy a recruiter-ready candidate summary, and toggle calm mode.
+- **Blueprint mode (⌘K):** labels each section with the content file behind it.
+- **Make a wish (⌘K, or click the moon):** sends a meteor shower and shows tonight's real moon phase.
+- **Time zones:** visitors outside the listed cities get their own highlighted overlap row.
+- **Constellations:** stars near the cursor join up.
+- **Ctrl+P:** prints a clean copy of the page.
